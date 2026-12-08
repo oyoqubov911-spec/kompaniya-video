@@ -271,7 +271,7 @@ function Build-Element([string]$base, $e) {
       if ($e.footer) { $out += @{ kind = 'png'; at = [double](P $e.footer 'at' ($at + 4.5)); path = (Png "$base-f.png" { param($g) Band $g 930 150 170; Txt $g $e.footer.text 50 '#FFFFFF' 0 955 $W 100 }) } }
     }
     'poll' {
-      $out += @{ kind = 'png'; at = $at; path = (Png "$base-t.png" { param($g) Txt $g $e.title 70 '#FFFFFF' 0 70 $W 120 'C' $true }) }
+      $out += @{ kind = 'png'; at = $at; path = (Png "$base-t.png" { param($g) Txt $g $e.title (P $e 'titleSize' 60) '#FFFFFF' 0 110 $W 110 'C' $true }) }
       $os = @($e.options); $n = $os.Count; $cw = 460; $gap = ($W - $n * $cw) / ($n + 1); $k = 0
       foreach ($o in $os) {
         $x = [float]($gap + $k * ($cw + $gap)); $num = $k + 1; $tc = P $o 'textColor' '#FFFFFF'
@@ -324,7 +324,6 @@ function Build-Overlays {
       $g.FillEllipse((New-Object Drawing.SolidBrush (Col '#FF0000')), $x + 14, 60, 22, 22)
       Txt $g $chName 30 '#FFFFFF' ($x + 42) 40 ($m.Width + 10) 64 'L' $true
     } } | Out-Null
-  $bb = [Drawing.Bitmap]::FromFile("$ov\shade.png"); $bg2 = [Drawing.Graphics]::FromImage($bb); $chb = [Drawing.Image]::FromFile("$ov\channel.png"); $bg2.DrawImage($chb, 0, 0, $W, $H); $chb.Dispose(); $bg2.Dispose(); $bb.Save("$ov\base.png", [Drawing.Imaging.ImageFormat]::Png); $bb.Dispose()
   $plan = @{}
   if ($Only -and (Test-Path "$work\plan.json")) { (Get-Content "$work\plan.json" -Raw | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $plan[$_.Name] = @($_.Value) } }
   foreach ($s in $VS.shots) {
@@ -366,11 +365,11 @@ function Render-Shots {
     $bg = P $s 'bg' 'color:#0A1428'
     if ($bg -eq 'AV') { if (-not (Test-Path $avatar)) { throw "Avatar topilmadi: $avatar" }; $in += '-stream_loop', '-1', '-i', $avatar; $pre = 'fps=30,' }
     elseif ($bg.StartsWith('color:')) { $in += '-f', 'lavfi', '-i', "color=c=$($bg.Substring(6).Replace('#','0x')):s=1920x1080:r=30" }
-    else { $p = $(if ([IO.Path]::IsPathRooted($bg)) { $bg } else { Join-Path $imgDir $bg }); if (-not (Test-Path $p)) { throw "Rasm topilmadi: $p" }; $in += '-loop', '1', '-framerate', '30', '-i', $p }
-    $in += '-loop', '1', '-framerate', '30', '-i', "$ov\base.png"   # shade + channel badge in one layer (saves memory)
+    else { $p = $(if ([IO.Path]::IsPathRooted($bg)) { $bg } else { Join-Path $imgDir $bg }); if (-not (Test-Path $p)) { throw "Rasm topilmadi: $p" }; $in += '-i', $p; $pre = 'loop=loop=-1:size=1,setpts=N/30/TB,' }
+    $in += '-i', "$ov\shade.png"
     $z = switch (P $s 'zoom' 'in') { 'in' { "1+0.10*on/$N" } 'out' { "1.10-0.10*on/$N" } 'slow' { "1+0.06*on/$N" } 'punch' { "if(lt(on,8),1.3-0.3*on/8,1+0.05*(on-8)/$N)" } default { '1' } }
     $fc = "[0:v]$($pre)scale=2304:1296:force_original_aspect_ratio=increase,crop=2304:1296,setsar=1,zoompan=z='$z':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30,eq=brightness=-0.04:saturation=1.15[b0];`n"
-    $fc += "[1:v]format=rgba[sh];[b0][sh]overlay=0:0[b1];`n"
+    $fc += "[1:v]loop=loop=-1:size=1,setpts=N/30/TB,format=rgba[sh];[b0][sh]overlay=0:0[b1];`n"
     $idx = 2; $cur = 'b1'
     foreach ($o in $plan[$name]) {
       $st = F $o.at
@@ -378,11 +377,15 @@ function Render-Shots {
         $in += '-framerate', '30', '-i', $o.path
         $fc += "[$($idx):v]format=rgba,tpad=start_duration=$($st):stop_mode=clone:stop_duration=600:color=black@0[o$idx];[$cur][o$idx]overlay=0:0[b$idx];`n"
       } else {
-        $in += '-loop', '1', '-framerate', '30', '-i', $o.path
-        $fc += "[$($idx):v]format=rgba,fade=t=in:st=$($st):d=0.35:alpha=1[o$idx];[$cur][o$idx]overlay=x=0:y='if(lt(t,$st),60,60*pow(max(0,1-(t-$st)/0.35),2))'[b$idx];`n"
+        # single-frame input, looped inside the graph (pull-based) so frames never pile up in memory
+        $in += '-i', $o.path
+        $fc += "[$($idx):v]loop=loop=-1:size=1,setpts=N/30/TB,format=rgba,fade=t=in:st=$($st):d=0.35:alpha=1[o$idx];[$cur][o$idx]overlay=x=0:y='if(lt(t,$st),60,60*pow(max(0,1-(t-$st)/0.35),2))'[b$idx];`n"
       }
       $cur = "b$idx"; $idx++
     }
+    # channel badge goes on top of everything so titles and bands never cover it
+    $in += '-i', "$ov\channel.png"
+    $fc += "[$($idx):v]loop=loop=-1:size=1,setpts=N/30/TB,format=rgba[chb];[$cur][chb]overlay=0:0[top];`n"; $cur = 'top'
     $tail = @()
     if ((P $s 'flash' 0) -eq 1) { $tail += 'fade=t=in:st=0:d=0.3:color=white' }
     if ((P $s 'fadeout' 0) -eq 1) { $tail += "fade=t=out:st=$(F ($D - 1)):d=1" }
