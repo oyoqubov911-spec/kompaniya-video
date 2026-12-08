@@ -81,7 +81,9 @@ View `check.jpg` (one frame per shot from the finished file) and confirm duratio
 - 10–15 tags,
 - a pinned comment repeating the poll.
 
-Then add the company to `history.md`.
+Then add the company to `history.md` and sync the skill to GitHub so the history (and any engine fix made this week) is saved:
+`powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\kompaniya-video\scripts\publish.ps1" -Message "<Kompaniya> videosi"`
+It needs a GitHub CLI login (`gh auth status`); if it is missing, the user logs in themselves in a terminal tab with `gh auth login --web` (they type the one-time code into github.com/login/device in the browser, not into the terminal).
 
 ## Setup (first run on a new computer)
 
@@ -93,3 +95,5 @@ Needs Windows PowerShell 5.1 (built in) and ffmpeg. No Python needed. If ffmpeg 
 - Pass ffmpeg filter graphs through `-filter_complex_script <file>`; inline graphs get mangled by PowerShell quoting.
 - Write numbers into filter strings with invariant culture (`ToString($IC)`): this PC's locale uses a comma decimal separator.
 - `Remove-Item` on temp folders may be blocked by the sandbox; overwrite files instead of deleting.
+- The PC has 8 GB RAM. Feeding still images with `-loop 1` made ffmpeg queue frames until it ran out of memory; the engine now loops them inside the filter graph (`loop=-1:size=1`), which keeps a shot under ~0.5 GB. Keep it that way if you edit the engine.
+- Internet here can be ~1 Mbit/s: big downloads time out. Use `curl.exe -C - --retry 10` (resumable) and check the installer's signature before running it.
