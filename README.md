@@ -35,6 +35,7 @@ Claude Code'da shunday yozing:
 | `scripts/engine.ps1` | Grafiklarni chizib, videoni yig'adigan dvigatel |
 | `references/spec.md` | `video.json` formati |
 | `examples/asml.json` | Tayyor namuna (ASML videosi) |
+| `scripts/publish.ps1` | O'zgarishlarni GitHub'ga yuklaydi |
 | `history.md` | Tayyorlangan videolar ro'yxati |
 
 Rasmlar, ovoz va avatar fayllari bu repozitoriyda saqlanmaydi.
