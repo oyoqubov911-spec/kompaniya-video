@@ -2,7 +2,6 @@
   "company": "ASML",
   "channel": "Brendlar tarixi",
   "images": "<RASMLAR_PAPKASI>",
-  "avatar": "<AVATAR_MP4>",
   "output": "<CHIQISH_MP4>",
   "audio": {
     "narration": [
@@ -13,7 +12,7 @@
     "musicSolo": 0.8
   },
   "shots": [
-    { "name": "h1", "t0": 0, "t1": 5, "bg": "AV", "zoom": "punch", "flash": 1, "elements": [
+    { "name": "h1", "t0": 0, "t1": 5, "bg": "01.webp", "zoom": "punch", "flash": 1, "elements": [
       { "type": "label", "text": "TELEFONINGIZ.", "y": 560, "at": 0.3 },
       { "type": "label", "text": "KOMPYUTERINGIZ.", "y": 700, "at": 1.5 },
       { "type": "label", "text": "HATTO ChatGPT HAM...", "y": 840, "color": "#FFD400", "at": 2.8 } ] },
@@ -125,7 +124,7 @@
         { "type": "text", "text": "ko'rinmas, ammo zamonaviy texnologiyaning", "size": 62, "y": 610, "h": 100 },
         { "type": "text", "text": "MARKAZIDAGI KOMPANIYA", "size": 84, "black": true, "color": "#FFD400", "y": 710, "h": 130 } ] } ] },
 
-    { "name": "c1", "t0": 203.44, "t1": 213.4, "bg": "AV", "zoom": "in", "flash": 1, "elements": [
+    { "name": "c1", "t0": 203.44, "t1": 213.4, "bg": "06.jpg", "zoom": "in", "flash": 1, "elements": [
       { "type": "cta", "title": "VIDEO YOQDIMI?", "at": 0.3 } ] },
     { "name": "c2", "t0": 213.4, "t1": 229.4, "bg": "03.jpg", "zoom": "in", "flash": 1, "elements": [
       { "type": "poll", "title": "KEYINGI VIDEO QAYSI KOMPANIYA HAQIDA?", "at": 0.2,
@@ -133,7 +132,7 @@
         { "name": "NOKIA", "sub": "telefonlar qiroli edi", "color": "#1A5CE6" },
         { "name": "BINANCE", "sub": "eng katta kripto birja", "color": "#F0B90B", "textColor": "#111111" },
         { "name": "NVIDIA", "sub": "sun'iy intellekt yuragi", "color": "#76B900" } ] } ] },
-    { "name": "c3", "t0": 229.4, "t1": 235.4, "bg": "AV", "zoom": "out", "fadeout": 1, "elements": [
+    { "name": "c3", "t0": 229.4, "t1": 235.4, "bg": "04.jpg", "zoom": "out", "fadeout": 1, "elements": [
       { "type": "group", "at": 0.4, "items": [
         { "type": "band", "y": 680, "h": 330 },
         { "type": "glow", "text": "RAHMAT!", "size": 160, "glow": "#FFD400", "y": 690, "h": 220 },
