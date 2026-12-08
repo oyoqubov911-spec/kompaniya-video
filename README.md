@@ -9,7 +9,6 @@
 3. Siz ovozni va rasmlarni yuborganingizdan keyin videoni yig'adi. Videoda:
    - zoom effekti bilan rasmlar,
    - animatsion grafiklar va raqamlar,
-   - avatar,
    - fon musiqasi va sahna almashganda "whoosh" ovozi,
    - burchakda kanal nomi bo'ladi.
 4. YouTube uchun sarlavha, tavsif, teglar va qadab qo'yiladigan kommentni tayyorlab beradi.
@@ -38,4 +37,4 @@ Claude Code'da shunday yozing:
 | `scripts/publish.ps1` | O'zgarishlarni GitHub'ga yuklaydi |
 | `history.md` | Tayyorlangan videolar ro'yxati |
 
-Rasmlar, ovoz va avatar fayllari bu repozitoriyda saqlanmaydi.
+Rasmlar va ovoz fayllari bu repozitoriyda saqlanmaydi.
