@@ -1,11 +1,11 @@
 ---
 name: kompaniya-video
-description: Makes a ~4-minute Uzbek YouTube explainer video about one company or brand for the "Brendlar tarixi" channel — researched facts, Uzbek narration script, hook, Ken Burns zoom on images, animated charts and number cards, talking-avatar clip, generated background music, and a like/subscribe/comment ending that asks viewers which company is next. Use it whenever the user names a company or brand and wants a video, script ("ssenariy"), or "vidyo" about it (e.g. "/kompaniya-video NVIDIA", "Nokia haqida video qil", "keyingi video Binance", "yangi kompaniya videosi"), even if they don't say "skill" or give any details.
+description: Makes a ~4-minute Uzbek YouTube explainer video about one company or brand for the "Brendlar tarixi" channel — researched facts, Uzbek narration script, hook, Ken Burns zoom on images, animated charts and number cards, generated background music, and a like/subscribe/comment ending that asks viewers which company is next. Use it whenever the user names a company or brand and wants a video, script ("ssenariy"), or "vidyo" about it (e.g. "/kompaniya-video NVIDIA", "Nokia haqida video qil", "keyingi video Binance", "yangi kompaniya videosi"), even if they don't say "skill" or give any details.
 ---
 
 # Kompaniya video ("Brendlar tarixi")
 
-The user publishes one video a week on the YouTube channel **"Brendlar tarixi"** (Brand history). Each video tells the story of one company in Uzbek (Latin script), ~3:40–4:10 long, in a fixed visual style: dark tech look, glowing titles, animated charts, a cartoon avatar for the hook and the ending, and a poll at the end where viewers vote for the next company.
+The user publishes one video a week on the YouTube channel **"Brendlar tarixi"** (Brand history). Each video tells the story of one company in Uzbek (Latin script), ~3:40–4:10 long, in a fixed visual style: dark tech look, glowing titles, animated charts over photos, and a poll at the end where viewers vote for the next company.
 
 Talk to the user in **Uzbek**, in plain words — they are not a programmer. Keep technical words (JSON, ffmpeg) out of your messages unless they ask.
 
@@ -41,7 +41,7 @@ Ask the user to voice each part as a separate file (`1_hook.wav`, `2_asosiy.wav`
 
 **3. Image list.** For each paragraph, 1–2 image ideas (factory, product, founders, HQ building, logo wall, map). Tell the user the file names to use (`01_...jpg` in paragraph order) and the copyright rule: no images with stock watermarks (shutterstock, alamy, depositphotos…) and no thumbnails from other YouTube channels — those can get the channel a copyright strike. Press-kit photos from the company's newsroom, Wikimedia Commons, or their own AI-generated images are safe. Charts and number cards you draw yourself, so they need no images.
 
-Avatar: the user has a 6-second cartoon avatar clip (smiling, nodding). It does not lip-sync; it is used for the hook and ending with zoom. Ask once where it is and reuse it every week.
+No avatar or cartoon character: the user tried one and did not like it. Every shot is a photo or a dark/neon background with graphics on top. Ask for 2–3 abstract tech backgrounds (neon lines, circuit patterns) as well — they carry the hook, the fact cards and the ending.
 
 Hand over: path to `ssenariy.md`, the word count, expected length, and what to send back.
 
@@ -55,7 +55,7 @@ The longest pauses are usually paragraph breaks; check them against cumulative w
 
 **6. Write `video.json`** in the working folder. Read `references/spec.md` for the format and every element type, and copy the structure of `examples/asml.json` (a finished, approved video). Guidelines that made the ASML video work:
 
-- Timeline: hook (avatar shot, then 1–2 punchy text shots, then the big glowing company name) → narration body → ending (avatar + `cta`, `poll`, avatar + thanks with fade-out).
+- Timeline: hook (the most striking photo with stacked `label` lines, then 1–2 punchy text shots, then the big glowing company name) → narration body → ending (`cta` on a neon background, `poll`, thanks with fade-out). No avatar (`bg: "AV"`) — the user rejected it.
 - Each paragraph gets 1–3 shots of 5–10 s; change the picture at least every ~8 s, because a static frame is where viewers drop off.
 - Every number in the narration gets a visual: `counter` for one big number, `vbars`/`hbars` to compare, `donut` for a share, `growth` for a target, `timeline` for dates, `flow` for cause → effect, `hub` for "who depends on it". Show only numbers that are in the narration and `sources.md`.
 - `flash: 1` + `zoom: "punch"` on section starts (adds a whoosh too); `in`/`out` alternate elsewhere.
