@@ -24,9 +24,11 @@ Canvas is 1920×1080, 30 fps. All coordinates are pixels on that canvas; `y`/`h`
 | `name` | Unique short id (used for files and `-Only`). |
 | `t0`, `t1` | Start and end in the final video. Next shot's `t0` = this `t1`. Last `t1` = video length. |
 | `bg` | Image file name (from `images`) or `"color:#0A1428"`. (`"AV"` = the optional `avatar` clip; not used on this channel.) |
-| `zoom` | `in`, `out`, `slow` (gentle in, for long shots), `punch` (fast zoom-out hit, then slow in). |
+| `zoom` | `in`, `out`, `slow` (gentle in, for long shots and clips), `punch` (fast zoom-out hit, then slow in), `none`. |
 | `flash` | `1` = white flash at the start + whoosh sound. Use on section starts. |
 | `fadeout` | `1` = fade to black over the last second (last shot). |
+| `clip` | With `bg: "clip"`: `{file, from, to, crop, audio, volume}` — a piece of a video file (seconds `from`–`to`). If it is shorter than the shot it is slowed down to fit. `crop: "w:h:x:y"` (source pixels) cuts away letterbox/white frames. `audio: 1` plays the clip's own sound and mutes the music for that shot. |
+| `plain` | `1` = show the background as it is: no darkening, no shade, no channel badge. Use for the user's own intro/outro cards. Usually with `zoom: "none"` and no elements. |
 | `elements[]` | Overlays; each has `type` and `at` (seconds after the shot start; default 0.3). Static overlays fade in and slide up; animated ones run for 1.5 s and then hold. |
 
 ## Simple elements (also usable as `items` inside `group`)
