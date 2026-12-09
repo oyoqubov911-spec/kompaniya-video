@@ -17,19 +17,16 @@
                                         "at":  122.85
                                     },
                                     {
-                                        "file":  "\u003cOVOZ_PAPKASI\u003e\\hook.wav",
-                                        "from":  0,
-                                        "at":  7.8
+                                        "file":  "\u003cOVOZ_PAPKASI\u003e\\1_hook.wav",
+                                        "at":  7
                                     },
                                     {
-                                        "file":  "\u003cOVOZ_PAPKASI\u003e\\faktlar.wav",
-                                        "from":  0,
-                                        "at":  84.6
+                                        "file":  "\u003cOVOZ_PAPKASI\u003e\\2_faktlar.wav",
+                                        "at":  83.6
                                     },
                                     {
-                                        "file":  "\u003cOVOZ_PAPKASI\u003e\\yakun.wav",
-                                        "from":  0,
-                                        "at":  207.6
+                                        "file":  "\u003cOVOZ_PAPKASI\u003e\\3_yakun.wav",
+                                        "at":  207
                                     }
                                 ],
                   "musicUnderVoice":  0.28,
@@ -897,24 +894,9 @@
                                    ]
                   },
                   {
-                      "name":  "c1",
-                      "t0":  206.64,
-                      "t1":  214.64,
-                      "bg":  "06.jpg",
-                      "zoom":  "out",
-                      "flash":  1,
-                      "elements":  [
-                                       {
-                                           "type":  "cta",
-                                           "title":  "VIDEO YOQDIMI?",
-                                           "at":  0.3
-                                       }
-                                   ]
-                  },
-                  {
                       "name":  "c2",
-                      "t0":  214.64,
-                      "t1":  226.64,
+                      "t0":  206.64,
+                      "t1":  218.64,
                       "bg":  "color:#0B1020",
                       "zoom":  "none",
                       "flash":  1,
@@ -947,8 +929,8 @@
                   },
                   {
                       "name":  "outro",
-                      "t0":  226.64,
-                      "t1":  231.66,
+                      "t0":  218.64,
+                      "t1":  223.66,
                       "bg":  "clip",
                       "zoom":  "none",
                       "clip":  {
