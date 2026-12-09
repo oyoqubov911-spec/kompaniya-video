@@ -14,7 +14,11 @@ The work has two phases:
 1. **Ssenariy** — research the company, write the narration and the image list.
 2. **Montaj** — voice it, build `video.json` and render with `scripts/engine.ps1`.
 
-**Voice:** by default voice the whole narration yourself with `scripts/tts.ps1` (Microsoft's free Uzbek neural voice **Sardor**, tuned to `-3%` rate and `-7Hz` pitch — measured to match the user's own narration: 117 Hz vs 115 Hz median pitch, same pace). The user asked for this so they don't have to produce audio every week. Voice each part to its own WAV (`1_hook`, one file per body paragraph, `fakt_*`, `3_yakun`) — per-paragraph files make every shot's timing exact without pause detection. If the user sends their own narration instead, use theirs and voice only the missing parts with Sardor. Then go straight on to montaj; no need to stop between phases unless the user wants to review the script first.
+**Voice: the user records it.** They tried Microsoft's Sardor voice (`scripts/tts.ps1`) and said it did not sound good, so the user voices every spoken part in their own TTS tool. Your job is to hand them `ovoz_uchun_matnlar.md` in the working folder — see `examples/ovoz_uchun_matnlar.md` for the exact format that worked:
+- one section per audio file (`1_hook`, one per body paragraph, `fakt_*` if there is a fact block, `3_yakun`), each with the **maximum length in seconds** (the slot it must fit), a one-line tone note, and the text;
+- a style prompt for their TTS tool, in Uzbek and English (documentary narrator, calm but intriguing, clear numbers);
+- what to send back and that a part up to ~8% too long is fine (you can speed it up with `atempo`).
+Plan slots first, write texts to fit them (~1.9 words per second), and only then hand over. Use `tts.ps1` only if the user explicitly asks for an automatic voice, e.g. for a quick draft.
 
 **The user often cannot upload pictures or videos.** Don't block on them: a video must be buildable from the narration audio alone. Shots without a photo use dark `color:` backgrounds with charts and cards (they look intentional, like the ASML chart shots). Whatever the user does send — photos, a Canva cut, their own intro/outro — is a bonus that replaces some of those shots.
 
@@ -72,6 +76,7 @@ The longest pauses are usually paragraph breaks; check them against cumulative w
 - Each paragraph gets 1–3 shots of 5–10 s; change the picture at least every ~8 s, because a static frame is where viewers drop off.
 - **No repeats.** The user noticed the first ASML cut used the same 3–4 photos over and over. Give every shot its own background: each photo at most twice (and never in neighbouring shots), each clip once, and fill the rest with `color:` backgrounds under charts. Count the uses before rendering.
 - Prefer moving footage (`clip`) over stills where you have it; a clip shorter than its shot is slowed down automatically — keep that under ~2.5× or it looks frozen.
+- **One like/subscribe moment only.** If the user's own outro already says "Obuna bo'ling va layk bosing", drop the `cta` shot and keep just the `poll` before the outro — the user noticed it twice in the ASML cut and asked for one. The `3_yakun` text then skips "obuna bo'ling".
 - Avoid long voice-less stretches at the start and end: if the hook/CTA has no narration, keep it short (hook ≈ 12 s, CTA + poll ≈ 20 s) and let the user's own intro/outro (with their sound) frame the video.
 - Every number in the narration gets a visual: `counter` for one big number, `vbars`/`hbars` to compare, `donut` for a share, `growth` for a target, `timeline` for dates, `flow` for cause → effect, `hub` for "who depends on it". Show only numbers that are in the narration and `sources.md`.
 - `flash: 1` + `zoom: "punch"` on section starts (adds a whoosh too); `in`/`out` alternate elsewhere.
