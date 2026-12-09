@@ -339,6 +339,7 @@ function Build-Overlays {
     if (-not $plan.ContainsKey($s.name)) { continue }
     $in = @('-f', 'lavfi', '-i', 'color=c=0x203048:s=1920x1080:d=1'); $fc = '[0:v]'; $j = 0; $items = $plan[$s.name]
     foreach ($o in $items) { $j++; $pth = $o.path; if ($o.kind -eq 'seq') { $pth = $pth.Replace('%03d', $(if (Test-Path $pth.Replace('%03d', '044')) { '044' } else { '029' })) }; $in += '-i', $pth; $fc += "[$j`:v]overlay"; if ($j -lt $items.Count) { $fc += "[t$j];[t$j]" } }
+    if ($items.Count -eq 0) { $fc += 'null' }
     $fc += ",drawbox=x=0:y=0:w=260:h=70:color=black@0.7:t=fill,scale=640:360"
     $k++; $tile = "$work\pv_$('{0:D2}' -f $k).png"
     & $ff -v error -y @in -filter_complex $fc -frames:v 1 $tile; $tiles += $tile
@@ -363,13 +364,23 @@ function Render-Shots {
     $N = [math]::Round($s.t1 * 30) - [math]::Round($s.t0 * 30); $D = $N / 30
     $in = @(); $pre = ''
     $bg = P $s 'bg' 'color:#0A1428'
-    if ($bg -eq 'AV') { if (-not (Test-Path $avatar)) { throw "Avatar topilmadi: $avatar" }; $in += '-stream_loop', '-1', '-i', $avatar; $pre = 'fps=30,' }
+    $plain = ((P $s 'plain' 0) -eq 1)
+    if ($bg -eq 'clip') {
+      # a piece of a video file: {file, from, to, crop:"w:h:x:y", audio}; slowed down if shorter than the shot
+      $c = $s.clip; if (-not (Test-Path $c.file)) { throw "Klip topilmadi: $($c.file)" }
+      $len = [double]$c.to - [double]$c.from; $slow = [math]::Max(1, $D / $len)
+      $in += '-ss', (F $c.from), '-t', (F $len), '-i', $c.file
+      $crop = $(if ($c.crop) { "crop=$($c.crop)," } else { '' })
+      $pre = "$($crop)setpts=PTS-STARTPTS,fps=30,setpts=$(F $slow)*PTS,fps=30,tpad=stop_mode=clone:stop_duration=$(F $D),"
+    }
+    elseif ($bg -eq 'AV') { if (-not (Test-Path $avatar)) { throw "Avatar topilmadi: $avatar" }; $in += '-stream_loop', '-1', '-i', $avatar; $pre = 'fps=30,' }
     elseif ($bg.StartsWith('color:')) { $in += '-f', 'lavfi', '-i', "color=c=$($bg.Substring(6).Replace('#','0x')):s=1920x1080:r=30" }
     else { $p = $(if ([IO.Path]::IsPathRooted($bg)) { $bg } else { Join-Path $imgDir $bg }); if (-not (Test-Path $p)) { throw "Rasm topilmadi: $p" }; $in += '-i', $p; $pre = 'loop=loop=-1:size=1,setpts=N/30/TB,' }
     $in += '-i', "$ov\shade.png"
     $z = switch (P $s 'zoom' 'in') { 'in' { "1+0.10*on/$N" } 'out' { "1.10-0.10*on/$N" } 'slow' { "1+0.06*on/$N" } 'punch' { "if(lt(on,8),1.3-0.3*on/8,1+0.05*(on-8)/$N)" } default { '1' } }
-    $fc = "[0:v]$($pre)scale=2304:1296:force_original_aspect_ratio=increase,crop=2304:1296,setsar=1,zoompan=z='$z':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30,eq=brightness=-0.04:saturation=1.15[b0];`n"
-    $fc += "[1:v]loop=loop=-1:size=1,setpts=N/30/TB,format=rgba[sh];[b0][sh]overlay=0:0[b1];`n"
+    $fc = "[0:v]$($pre)scale=2304:1296:force_original_aspect_ratio=increase,crop=2304:1296,setsar=1,zoompan=z='$z':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30$(if (-not $plain) { ',eq=brightness=-0.04:saturation=1.15' })[b0];`n"
+    if ($plain) { $fc += "[1:v]nullsink;[b0]null[b1];`n" }   # plain = show the footage as is (e.g. the user's own intro/outro)
+    else { $fc += "[1:v]loop=loop=-1:size=1,setpts=N/30/TB,format=rgba[sh];[b0][sh]overlay=0:0[b1];`n" }
     $idx = 2; $cur = 'b1'
     foreach ($o in $plan[$name]) {
       $st = F $o.at
@@ -384,8 +395,10 @@ function Render-Shots {
       $cur = "b$idx"; $idx++
     }
     # channel badge goes on top of everything so titles and bands never cover it
-    $in += '-i', "$ov\channel.png"
-    $fc += "[$($idx):v]loop=loop=-1:size=1,setpts=N/30/TB,format=rgba[chb];[$cur][chb]overlay=0:0[top];`n"; $cur = 'top'
+    if (-not $plain) {
+      $in += '-i', "$ov\channel.png"
+      $fc += "[$($idx):v]loop=loop=-1:size=1,setpts=N/30/TB,format=rgba[chb];[$cur][chb]overlay=0:0[top];`n"; $cur = 'top'
+    }
     $tail = @()
     if ((P $s 'flash' 0) -eq 1) { $tail += 'fade=t=in:st=0:d=0.3:color=white' }
     if ((P $s 'fadeout' 0) -eq 1) { $tail += "fade=t=out:st=$(F ($D - 1)):d=1" }
@@ -412,6 +425,10 @@ function Render-Audio {
   $volV = F (P $A 'musicUnderVoice' 0.28); $volS = F (P $A 'musicSolo' 0.8)
   $duck = ($segs | ForEach-Object { "between(t,$(F $_.at),$(F ($_.at + $_.to - $_.from)))" }) -join '+'
   if (-not $duck) { $duck = '0' }
+  # clip shots that bring their own sound: music is muted there
+  $clipAud = @($VS.shots | Where-Object { $_.bg -eq 'clip' -and (P $_.clip 'audio' 0) -eq 1 })
+  $mute = ($clipAud | ForEach-Object { "between(t,$(F $_.t0),$(F $_.t1))" }) -join '+'
+  if (-not $mute) { $mute = '0' }
   $C = 'mod(floor(t/4),4)'
   function ch($a, $b, $c, $d) { "if(eq($C,0),$a,if(eq($C,1),$b,if(eq($C,2),$c,$d)))" }
   $r1 = ch 220 174.61 261.63 196; $r2 = ch 261.63 220 329.63 246.94; $r3 = ch 329.63 261.63 392 293.66
@@ -421,7 +438,7 @@ function Render-Audio {
   $hat = '0.03*(random(0)*2-1)*exp(-45*mod(t+0.5,1))'
   $AA = 'mod(floor(t*4),3)'
   $arp = "0.045*sin(2*PI*2*if(eq($AA,0),$r1,if(eq($AA,1),$r2,$r3))*t)*exp(-8*mod(t,0.25))*min(1,(0.25-mod(t,0.25))*40)*$env1"
-  $g = "aevalsrc=exprs='$pad+$kick+$hat+$arp':s=44100:d=$(F ($total + 1)),lowpass=f=7000,aecho=0.8:0.6:200|370:0.22|0.12,volume='if($duck,$volV,$volS)':eval=frame[mus];`n"
+  $g = "aevalsrc=exprs='$pad+$kick+$hat+$arp':s=44100:d=$(F ($total + 1)),lowpass=f=7000,aecho=0.8:0.6:200|370:0.22|0.12,volume='if($mute,0,if($duck,$volV,$volS))':eval=frame[mus];`n"
   $wt = @($VS.shots | Where-Object { (P $_ 'flash' 0) -eq 1 -and $_.t0 -gt 0 } | ForEach-Object { [math]::Max(0, $_.t0 - 0.3) })
   $mixIn = '[mus]'; $nIn = 1
   if ($wt.Count -gt 0) {
@@ -432,6 +449,12 @@ function Render-Audio {
   foreach ($sg in $segs) {
     $in += '-i', $sg.file
     $g += "[$($i):a]aresample=44100,aformat=channel_layouts=mono,atrim=$(F $sg.from):$(F $sg.to),asetpts=PTS-STARTPTS,adelay=$([int]($sg.at*1000)):all=1[v$i];`n"
+    $mixIn += "[v$i]"; $nIn++; $i++
+  }
+  foreach ($cs in $clipAud) {
+    $len = [math]::Min([double]$cs.clip.to - [double]$cs.clip.from, [double]$cs.t1 - [double]$cs.t0)
+    $in += '-ss', (F $cs.clip.from), '-t', (F $len), '-i', $cs.clip.file
+    $g += "[$($i):a]aresample=44100,aformat=channel_layouts=mono,asetpts=PTS-STARTPTS,afade=t=out:st=$(F ($len - 0.3)):d=0.3,volume=$(F (P $cs.clip 'volume' 1)),adelay=$([int]($cs.t0*1000)):all=1[v$i];`n"
     $mixIn += "[v$i]"; $nIn++; $i++
   }
   $g += "$($mixIn)amix=inputs=$($nIn):normalize=0:duration=longest,atrim=0:$(F $total),alimiter=limit=0.95,loudnorm=I=-15:TP=-1.5,aresample=48000,pan=stereo|c0=c0|c1=c0[aout]"
