@@ -1,141 +1,966 @@
 {
-  "company": "ASML",
-  "channel": "Brendlar tarixi",
-  "images": "<RASMLAR_PAPKASI>",
-  "output": "<CHIQISH_MP4>",
-  "audio": {
-    "narration": [
-      { "file": "<ASOSIY_OVOZ_WAV>", "from": 0, "to": 64.65, "at": 15.0 },
-      { "file": "<ASOSIY_OVOZ_WAV>", "from": 64.65, "at": 119.65 }
-    ],
-    "musicUnderVoice": 0.28,
-    "musicSolo": 0.8
-  },
-  "shots": [
-    { "name": "h1", "t0": 0, "t1": 5, "bg": "01.webp", "zoom": "punch", "flash": 1, "elements": [
-      { "type": "label", "text": "TELEFONINGIZ.", "y": 560, "at": 0.3 },
-      { "type": "label", "text": "KOMPYUTERINGIZ.", "y": 700, "at": 1.5 },
-      { "type": "label", "text": "HATTO ChatGPT HAM...", "y": 840, "color": "#FFD400", "at": 2.8 } ] },
-    { "name": "h2", "t0": 5, "t1": 10, "bg": "08.jpg", "zoom": "punch", "flash": 1, "elements": [
-      { "type": "text", "text": "BARCHASI", "size": 120, "black": true, "y": 250, "h": 170, "at": 0.1 },
-      { "type": "group", "at": 0.9, "items": [
-        { "type": "text", "text": "BITTA KOMPANIYAGA", "size": 128, "black": true, "color": "#FFD400", "y": 440, "h": 180 },
-        { "type": "glow", "text": "QARAM!", "size": 190, "color": "#FF3B3B", "glow": "#FF3B3B", "y": 620, "h": 260 } ] } ] },
-    { "name": "h3", "t0": 10, "t1": 15, "bg": "04.jpg", "zoom": "in", "flash": 1, "elements": [
-      { "type": "glow", "text": "ASML", "size": 330, "y": 230, "h": 460, "at": 0.2 },
-      { "type": "text", "text": "Dunyo uni deyarli tanimaydi - lekin usiz yashay olmaydi", "size": 56, "color": "#8FE3FF", "y": 730, "at": 1.6 } ] },
+    "company":  "ASML",
+    "channel":  "Brendlar tarixi",
+    "images":  "\u003cRASMLAR_PAPKASI\u003e",
+    "output":  "\u003cCHIQISH_MP4\u003e",
+    "audio":  {
+                  "narration":  [
+                                    {
+                                        "file":  "\u003cASOSIY_OVOZ_WAV\u003e",
+                                        "from":  0,
+                                        "to":  64.65,
+                                        "at":  18.2
+                                    },
+                                    {
+                                        "file":  "\u003cASOSIY_OVOZ_WAV\u003e",
+                                        "from":  64.65,
+                                        "at":  122.85
+                                    },
+                                    {
+                                        "file":  "\u003cOVOZ_PAPKASI\u003e\\hook.wav",
+                                        "from":  0,
+                                        "at":  7.8
+                                    },
+                                    {
+                                        "file":  "\u003cOVOZ_PAPKASI\u003e\\faktlar.wav",
+                                        "from":  0,
+                                        "at":  84.6
+                                    },
+                                    {
+                                        "file":  "\u003cOVOZ_PAPKASI\u003e\\yakun.wav",
+                                        "from":  0,
+                                        "at":  207.6
+                                    }
+                                ],
+                  "musicUnderVoice":  0.28,
+                  "musicSolo":  0.8
+              },
+    "shots":  [
+                  {
+                      "name":  "intro",
+                      "t0":  0,
+                      "t1":  6.2,
+                      "bg":  "clip",
+                      "zoom":  "none",
+                      "clip":  {
+                                   "file":  "\u003cCANVA_VIDEO_MP4\u003e",
+                                   "from":  3.4,
+                                   "to":  9.6,
+                                   "audio":  1
+                               },
+                      "plain":  1,
+                      "elements":  [
 
-    { "name": "p1a", "t0": 15, "t1": 22, "bg": "10.webp", "zoom": "in", "flash": 1, "elements": [
-      { "type": "counter", "label": "BITTA MASHINA NARXI", "prefix": "$", "value": 380000000, "y": 330, "at": 0.4 },
-      { "type": "text", "text": "va og'irligi bir necha o'n tonna!", "size": 60, "y": 730, "at": 3.5 } ] },
-    { "name": "p1b", "t0": 22, "t1": 28, "bg": "11.webp", "zoom": "out", "elements": [
-      { "type": "stat", "x": 160, "value": "O'NLAB", "size": 110, "caption": "yuk konteyneri", "accent": "#FFB020", "at": 0.3 },
-      { "type": "stat", "x": 1040, "value": "BIR NECHTA", "size": 86, "caption": "yuk samolyoti", "at": 1.4 } ] },
-    { "name": "p1c", "t0": 28, "t1": 34.1, "bg": "01.webp", "zoom": "in", "elements": [
-      { "type": "group", "at": 0.5, "items": [
-        { "type": "band", "y": 560, "h": 320 },
-        { "type": "text", "text": "Smartfoningiz  -  Sun'iy intellekt  -  Internet", "size": 60, "y": 590 },
-        { "type": "text", "text": "ASML'siz - HECH BIRI BO'LMAS EDI", "size": 88, "black": true, "color": "#FFD400", "y": 700, "h": 130 } ] } ] },
+                                   ]
+                  },
+                  {
+                      "name":  "h1",
+                      "t0":  6.2,
+                      "t1":  10.2,
+                      "bg":  "01.webp",
+                      "zoom":  "punch",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "label",
+                                           "text":  "TELEFONINGIZ.",
+                                           "y":  560,
+                                           "at":  0.3
+                                       },
+                                       {
+                                           "type":  "label",
+                                           "text":  "KOMPYUTERINGIZ.",
+                                           "y":  700,
+                                           "at":  1.5
+                                       },
+                                       {
+                                           "type":  "label",
+                                           "text":  "HATTO ChatGPT HAM...",
+                                           "y":  840,
+                                           "color":  "#FFD400",
+                                           "at":  2.8
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "h2",
+                      "t0":  10.2,
+                      "t1":  14.2,
+                      "bg":  "08.jpg",
+                      "zoom":  "punch",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "text",
+                                           "text":  "BARCHASI",
+                                           "size":  120,
+                                           "black":  true,
+                                           "y":  250,
+                                           "h":  170,
+                                           "at":  0.1
+                                       },
+                                       {
+                                           "type":  "group",
+                                           "at":  0.9,
+                                           "items":  [
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "BITTA KOMPANIYAGA",
+                                                             "size":  128,
+                                                             "black":  true,
+                                                             "color":  "#FFD400",
+                                                             "y":  440,
+                                                             "h":  180
+                                                         },
+                                                         {
+                                                             "type":  "glow",
+                                                             "text":  "QARAM!",
+                                                             "size":  190,
+                                                             "color":  "#FF3B3B",
+                                                             "glow":  "#FF3B3B",
+                                                             "y":  620,
+                                                             "h":  260
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "h3",
+                      "t0":  14.2,
+                      "t1":  18.2,
+                      "bg":  "04.jpg",
+                      "zoom":  "in",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "glow",
+                                           "text":  "ASML",
+                                           "size":  330,
+                                           "y":  230,
+                                           "h":  460,
+                                           "at":  0.2
+                                       },
+                                       {
+                                           "type":  "text",
+                                           "text":  "Dunyo uni deyarli tanimaydi - lekin usiz yashay olmaydi",
+                                           "size":  56,
+                                           "color":  "#8FE3FF",
+                                           "y":  730,
+                                           "at":  1.6
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p1a",
+                      "t0":  18.2,
+                      "t1":  25.2,
+                      "bg":  "10.webp",
+                      "zoom":  "in",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "counter",
+                                           "label":  "BITTA MASHINA NARXI",
+                                           "prefix":  "$",
+                                           "value":  380000000,
+                                           "y":  330,
+                                           "at":  0.4
+                                       },
+                                       {
+                                           "type":  "text",
+                                           "text":  "va og\u0027irligi bir necha o\u0027n tonna!",
+                                           "size":  60,
+                                           "y":  730,
+                                           "at":  3.5
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p1b",
+                      "t0":  25.2,
+                      "t1":  31.2,
+                      "bg":  "clip",
+                      "zoom":  "slow",
+                      "clip":  {
+                                   "file":  "\u003cCANVA_VIDEO_MP4\u003e",
+                                   "from":  10.1,
+                                   "to":  17.6
+                               },
+                      "elements":  [
+                                       {
+                                           "type":  "stat",
+                                           "x":  160,
+                                           "value":  "O\u0027NLAB",
+                                           "size":  110,
+                                           "caption":  "yuk konteyneri",
+                                           "accent":  "#FFB020",
+                                           "at":  0.3
+                                       },
+                                       {
+                                           "type":  "stat",
+                                           "x":  1040,
+                                           "value":  "BIR NECHTA",
+                                           "size":  86,
+                                           "caption":  "yuk samolyoti",
+                                           "at":  1.4
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p1c",
+                      "t0":  31.2,
+                      "t1":  37.3,
+                      "bg":  "clip",
+                      "zoom":  "slow",
+                      "clip":  {
+                                   "file":  "\u003cCANVA_VIDEO_MP4\u003e",
+                                   "from":  17.75,
+                                   "to":  22.55
+                               },
+                      "elements":  [
+                                       {
+                                           "type":  "group",
+                                           "at":  0.5,
+                                           "items":  [
+                                                         {
+                                                             "type":  "band",
+                                                             "y":  560,
+                                                             "h":  320
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "Smartfoningiz  -  Sun\u0027iy intellekt  -  Internet",
+                                                             "size":  60,
+                                                             "y":  590
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "ASML\u0027siz - HECH BIRI BO\u0027LMAS EDI",
+                                                             "size":  88,
+                                                             "black":  true,
+                                                             "color":  "#FFD400",
+                                                             "y":  700,
+                                                             "h":  130
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p2",
+                      "t0":  37.3,
+                      "t1":  59.1,
+                      "bg":  "clip",
+                      "zoom":  "slow",
+                      "flash":  1,
+                      "clip":  {
+                                   "file":  "\u003cCANVA_VIDEO_MP4\u003e",
+                                   "from":  40.05,
+                                   "to":  45
+                               },
+                      "elements":  [
+                                       {
+                                           "type":  "timeline",
+                                           "title":  "QANDAY BOSHLANGAN?",
+                                           "sub":  "Niderlandiya",
+                                           "at":  0.2,
+                                           "nodes":  [
+                                                         {
+                                                             "head":  "1984",
+                                                             "l1":  "Philips + ASM International",
+                                                             "l2":  "Eyndxoven - qo\u0027shma korxona",
+                                                             "l3":  "kichik, noma\u0027lum loyiha",
+                                                             "color":  "#FFD400",
+                                                             "at":  1.8
+                                                         },
+                                                         {
+                                                             "head":  "1988",
+                                                             "l1":  "Mustaqil kompaniya",
+                                                             "l2":  "Birjaga chiqadi",
+                                                             "l3":  "yangi bosqich",
+                                                             "color":  "#3BE38A",
+                                                             "at":  8.5
+                                                         },
+                                                         {
+                                                             "head":  "BUGUN",
+                                                             "l1":  "Shtab-kvartira: Veldxoven",
+                                                             "l2":  "chip sanoatining yuragi",
+                                                             "l3":  "dunyo unga tayanadi",
+                                                             "color":  "#29B6FF",
+                                                             "at":  15
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p3a",
+                      "t0":  59.1,
+                      "t1":  67.1,
+                      "bg":  "clip",
+                      "zoom":  "slow",
+                      "flash":  1,
+                      "clip":  {
+                                   "file":  "\u003cCANVA_VIDEO_MP4\u003e",
+                                   "from":  23.2,
+                                   "to":  29.8
+                               },
+                      "elements":  [
+                                       {
+                                           "type":  "group",
+                                           "at":  0.4,
+                                           "items":  [
+                                                         {
+                                                             "type":  "band",
+                                                             "y":  690,
+                                                             "h":  330
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "LITOGRAFIYA",
+                                                             "size":  110,
+                                                             "black":  true,
+                                                             "color":  "#29B6FF",
+                                                             "y":  710,
+                                                             "h":  140
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "Yorug\u0027lik bilan kremniyga mikroskopik sxemalarni \u0027chop etish\u0027",
+                                                             "size":  52,
+                                                             "y":  860,
+                                                             "h":  90
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p3b",
+                      "t0":  67.1,
+                      "t1":  75.1,
+                      "bg":  "color:#081226",
+                      "zoom":  "none",
+                      "elements":  [
+                                       {
+                                           "type":  "hbars",
+                                           "title":  "YORUG\u0027LIK TO\u0027LQIN UZUNLIGI",
+                                           "at":  0.3,
+                                           "caption":  "~14 barobar qisqa nur = ancha mayda va kuchli chiplar",
+                                           "items":  [
+                                                         {
+                                                             "label":  "Oddiy (DUV)",
+                                                             "value":  193,
+                                                             "display":  "193 nm",
+                                                             "color":  "#FF8A00"
+                                                         },
+                                                         {
+                                                             "label":  "EUV",
+                                                             "value":  13.5,
+                                                             "display":  "13,5 nm",
+                                                             "color":  "#8FE3FF"
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p3c",
+                      "t0":  75.1,
+                      "t1":  83.1,
+                      "bg":  "clip",
+                      "zoom":  "slow",
+                      "clip":  {
+                                   "file":  "\u003cCANVA_VIDEO_MP4\u003e",
+                                   "from":  55.8,
+                                   "to":  60.4
+                               },
+                      "elements":  [
+                                       {
+                                           "type":  "stat",
+                                           "x":  160,
+                                           "value":  "100 000",
+                                           "size":  130,
+                                           "caption":  "ta qism - bitta mashinada",
+                                           "at":  0.3
+                                       },
+                                       {
+                                           "type":  "stat",
+                                           "x":  1040,
+                                           "value":  "20+",
+                                           "size":  160,
+                                           "caption":  "yillik tadqiqot va ishlanma",
+                                           "accent":  "#FFD400",
+                                           "captionColor":  "#FFD400",
+                                           "at":  2.5
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "f1",
+                      "t0":  83.1,
+                      "t1":  91.1,
+                      "bg":  "03.jpg",
+                      "zoom":  "punch",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "group",
+                                           "at":  0.2,
+                                           "items":  [
+                                                         {
+                                                             "type":  "glow",
+                                                             "text":  "MASHINA ICHIDA",
+                                                             "size":  140,
+                                                             "y":  270,
+                                                             "h":  230
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "NIMA BO\u0027LYAPTI?",
+                                                             "size":  120,
+                                                             "black":  true,
+                                                             "color":  "#FFD400",
+                                                             "y":  540,
+                                                             "h":  170
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "f2",
+                      "t0":  91.1,
+                      "t1":  99.1,
+                      "bg":  "clip",
+                      "zoom":  "slow",
+                      "clip":  {
+                                   "file":  "\u003cCANVA_VIDEO_MP4\u003e",
+                                   "from":  91.9,
+                                   "to":  96.5,
+                                   "crop":  "850:480:125:71"
+                               },
+                      "elements":  [
+                                       {
+                                           "type":  "counter",
+                                           "label":  "mayda qalay tomchisi - HAR SONIYADA",
+                                           "value":  50000,
+                                           "y":  300,
+                                           "at":  0.3
+                                       },
+                                       {
+                                           "type":  "group",
+                                           "at":  3.5,
+                                           "items":  [
+                                                         {
+                                                             "type":  "band",
+                                                             "y":  860,
+                                                             "h":  150
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "Har bir tomchiga kuchli lazer 2 marta uriladi",
+                                                             "size":  58,
+                                                             "y":  885,
+                                                             "h":  100
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "f3",
+                      "t0":  99.1,
+                      "t1":  107.1,
+                      "bg":  "06.jpg",
+                      "zoom":  "in",
+                      "elements":  [
+                                       {
+                                           "type":  "group",
+                                           "at":  0.3,
+                                           "items":  [
+                                                         {
+                                                             "type":  "glow",
+                                                             "text":  "PLAZMA",
+                                                             "size":  230,
+                                                             "glow":  "#FF4FD8",
+                                                             "y":  170,
+                                                             "h":  330
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "Quyosh yuzasidan ~40 barobar issiq!",
+                                                             "size":  72,
+                                                             "black":  true,
+                                                             "color":  "#FFD400",
+                                                             "y":  540,
+                                                             "h":  110
+                                                         }
+                                                     ]
+                                       },
+                                       {
+                                           "type":  "group",
+                                           "at":  3,
+                                           "items":  [
+                                                         {
+                                                             "type":  "band",
+                                                             "y":  760,
+                                                             "h":  150
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "Aynan shu plazmadan EUV nur tug\u0027iladi",
+                                                             "size":  58,
+                                                             "color":  "#8FE3FF",
+                                                             "y":  785,
+                                                             "h":  100
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "f4",
+                      "t0":  107.1,
+                      "t1":  115.1,
+                      "bg":  "color:#06101F",
+                      "zoom":  "none",
+                      "elements":  [
+                                       {
+                                           "type":  "group",
+                                           "at":  0.4,
+                                           "items":  [
+                                                         {
+                                                             "type":  "band",
+                                                             "y":  620,
+                                                             "h":  380
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "VAKUUM",
+                                                             "size":  150,
+                                                             "black":  true,
+                                                             "color":  "#29B6FF",
+                                                             "y":  640,
+                                                             "h":  190
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "EUV nur havoda yutiladi - shuning uchun hammasi vakuumda ishlaydi",
+                                                             "size":  50,
+                                                             "y":  850,
+                                                             "h":  90
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "f5",
+                      "t0":  115.1,
+                      "t1":  123.1,
+                      "bg":  "04.jpg",
+                      "zoom":  "out",
+                      "elements":  [
+                                       {
+                                           "type":  "group",
+                                           "at":  0.4,
+                                           "items":  [
+                                                         {
+                                                             "type":  "glow",
+                                                             "text":  "ENG SILLIQ KO\u0027ZGULAR",
+                                                             "size":  116,
+                                                             "y":  230,
+                                                             "h":  200
+                                                         },
+                                                         {
+                                                             "type":  "panel",
+                                                             "x":  210,
+                                                             "y":  500,
+                                                             "w":  1500,
+                                                             "h":  300,
+                                                             "accent":  "#FFD400",
+                                                             "alpha":  185
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "Ko\u0027zgu Germaniya kattaligida bo\u0027lsa ham,",
+                                                             "size":  58,
+                                                             "y":  530,
+                                                             "h":  100
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "eng katta notekislik 1 mm dan kichik bo\u0027lardi",
+                                                             "size":  58,
+                                                             "black":  true,
+                                                             "color":  "#FFD400",
+                                                             "y":  640,
+                                                             "h":  100
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p4a",
+                      "t0":  123.1,
+                      "t1":  133.2,
+                      "bg":  "color:#081226",
+                      "zoom":  "none",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "donut",
+                                           "title":  "LITOGRAFIYA BOZORI",
+                                           "percent":  90,
+                                           "at":  0.4,
+                                           "lines":  [
+                                                         {
+                                                             "text":  "ASML ulushi",
+                                                             "size":  64,
+                                                             "color":  "#29B6FF",
+                                                             "black":  true
+                                                         },
+                                                         {
+                                                             "text":  "Eng ilg\u0027or EUV mashinalari:",
+                                                             "size":  46
+                                                         },
+                                                         {
+                                                             "text":  "YAGONA ishlab chiqaruvchi",
+                                                             "size":  46,
+                                                             "color":  "#FFD400",
+                                                             "black":  true
+                                                         },
+                                                         {
+                                                             "text":  "amalda - texnologik monopoliya",
+                                                             "size":  40,
+                                                             "color":  "#B8C4D6"
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p4b",
+                      "t0":  133.2,
+                      "t1":  143.4,
+                      "bg":  "08.jpg",
+                      "zoom":  "out",
+                      "elements":  [
+                                       {
+                                           "type":  "hub",
+                                           "center":  "ASML",
+                                           "at":  0.2,
+                                           "targets":  [
+                                                           {
+                                                               "name":  "TSMC",
+                                                               "color":  "#E0312B"
+                                                           },
+                                                           {
+                                                               "name":  "Samsung",
+                                                               "color":  "#1E6BFF"
+                                                           },
+                                                           {
+                                                               "name":  "Intel",
+                                                               "color":  "#00A3E0"
+                                                           }
+                                                       ],
+                                           "footer":  {
+                                                          "text":  "Eng ilg\u0027or protsessorlar va AI chiplari - ASML mashinalarida",
+                                                          "at":  4.5
+                                                      }
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p5a",
+                      "t0":  143.4,
+                      "t1":  155.2,
+                      "bg":  "color:#081226",
+                      "zoom":  "none",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "vbars",
+                                           "title":  "2026-YIL 3-CHORAK: REKORD",
+                                           "at":  0.4,
+                                           "badge":  {
+                                                         "text":  "+55%",
+                                                         "sub":  "o\u0027tgan yilga nisbatan"
+                                                     },
+                                           "items":  [
+                                                         {
+                                                             "label":  "Sof savdo",
+                                                             "value":  11.7,
+                                                             "display":  "EUR 11,7 mlrd",
+                                                             "color":  "#29B6FF"
+                                                         },
+                                                         {
+                                                             "label":  "Sof foyda",
+                                                             "value":  5.0,
+                                                             "display":  "EUR 5,0 mlrd",
+                                                             "color":  "#3BE38A"
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p5b",
+                      "t0":  155.2,
+                      "t1":  166.3,
+                      "bg":  "07.webp",
+                      "zoom":  "in",
+                      "elements":  [
+                                       {
+                                           "type":  "group",
+                                           "at":  0.4,
+                                           "items":  [
+                                                         {
+                                                             "type":  "band",
+                                                             "y":  190,
+                                                             "h":  640,
+                                                             "alpha":  150
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "Buyurtmalar navbati",
+                                                             "size":  72,
+                                                             "black":  true,
+                                                             "color":  "#8FE3FF",
+                                                             "y":  220,
+                                                             "h":  110
+                                                         },
+                                                         {
+                                                             "type":  "glow",
+                                                             "text":  "2029 - 2030",
+                                                             "size":  190,
+                                                             "glow":  "#FFD400",
+                                                             "y":  340,
+                                                             "h":  270
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "Sababi: sun\u0027iy intellekt chiplariga ulkan talab",
+                                                             "size":  54,
+                                                             "color":  "#FFD400",
+                                                             "y":  680,
+                                                             "h":  100
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p6",
+                      "t0":  166.3,
+                      "t1":  185.7,
+                      "bg":  "11.webp",
+                      "zoom":  "slow",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "flow",
+                                           "title":  "SIYOSAT VA CHIPLAR",
+                                           "at":  0.2,
+                                           "boxes":  [
+                                                         {
+                                                             "title":  "AQSh",
+                                                             "sub":  "bosim o\u0027tkazadi",
+                                                             "color":  "#4F8BFF",
+                                                             "at":  1
+                                                         },
+                                                         {
+                                                             "title":  "Niderlandiya",
+                                                             "sub":  "eksportni cheklaydi",
+                                                             "color":  "#FF8A00",
+                                                             "at":  4.5
+                                                         },
+                                                         {
+                                                             "title":  "Xitoy",
+                                                             "sub":  "ilg\u0027or mashina yo\u0027q",
+                                                             "color":  "#FF3B3B",
+                                                             "at":  8
+                                                         }
+                                                     ],
+                                           "stamp":  {
+                                                         "text":  "CHEKLOV",
+                                                         "at":  11
+                                                     },
+                                           "footer":  {
+                                                          "text":  "Lekin AI talabi umumiy o\u0027sishni hamon qoplamoqda",
+                                                          "at":  14
+                                                      }
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p7a",
+                      "t0":  185.7,
+                      "t1":  193.7,
+                      "bg":  "10.webp",
+                      "zoom":  "out",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "group",
+                                           "at":  0.4,
+                                           "items":  [
+                                                         {
+                                                             "type":  "band",
+                                                             "y":  600,
+                                                             "h":  420
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "KEYINGI AVLOD",
+                                                             "size":  56,
+                                                             "color":  "#8FE3FF",
+                                                             "y":  620,
+                                                             "h":  80
+                                                         },
+                                                         {
+                                                             "type":  "glow",
+                                                             "text":  "High-NA EUV",
+                                                             "size":  140,
+                                                             "y":  690,
+                                                             "h":  200
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "narxi ~$350 mln gacha",
+                                                             "size":  64,
+                                                             "black":  true,
+                                                             "color":  "#FFD400",
+                                                             "y":  890,
+                                                             "h":  100
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p7b",
+                      "t0":  193.7,
+                      "t1":  201.6,
+                      "bg":  "color:#081226",
+                      "zoom":  "none",
+                      "elements":  [
+                                       {
+                                           "type":  "growth",
+                                           "title":  "2030-YILGA MAQSAD",
+                                           "value":  "$71 mlrd",
+                                           "caption":  "yillik daromad",
+                                           "at":  0.3
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "p8",
+                      "t0":  201.6,
+                      "t1":  206.64,
+                      "bg":  "03.jpg",
+                      "zoom":  "out",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "group",
+                                           "at":  0.3,
+                                           "items":  [
+                                                         {
+                                                             "type":  "glow",
+                                                             "text":  "ASML",
+                                                             "size":  260,
+                                                             "y":  200,
+                                                             "h":  380
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "ko\u0027rinmas, ammo zamonaviy texnologiyaning",
+                                                             "size":  62,
+                                                             "y":  610,
+                                                             "h":  100
+                                                         },
+                                                         {
+                                                             "type":  "text",
+                                                             "text":  "MARKAZIDAGI KOMPANIYA",
+                                                             "size":  84,
+                                                             "black":  true,
+                                                             "color":  "#FFD400",
+                                                             "y":  710,
+                                                             "h":  130
+                                                         }
+                                                     ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "c1",
+                      "t0":  206.64,
+                      "t1":  214.64,
+                      "bg":  "06.jpg",
+                      "zoom":  "out",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "cta",
+                                           "title":  "VIDEO YOQDIMI?",
+                                           "at":  0.3
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "c2",
+                      "t0":  214.64,
+                      "t1":  226.64,
+                      "bg":  "color:#0B1020",
+                      "zoom":  "none",
+                      "flash":  1,
+                      "elements":  [
+                                       {
+                                           "type":  "poll",
+                                           "title":  "KEYINGI VIDEO QAYSI KOMPANIYA HAQIDA?",
+                                           "at":  0.2,
+                                           "note":  "Eng ko\u0027p ovoz olgan kompaniya - keyingi videoning qahramoni!",
+                                           "options":  [
+                                                           {
+                                                               "name":  "NOKIA",
+                                                               "sub":  "telefonlar qiroli edi",
+                                                               "color":  "#1A5CE6"
+                                                           },
+                                                           {
+                                                               "name":  "BINANCE",
+                                                               "sub":  "eng katta kripto birja",
+                                                               "color":  "#F0B90B",
+                                                               "textColor":  "#111111"
+                                                           },
+                                                           {
+                                                               "name":  "NVIDIA",
+                                                               "sub":  "sun\u0027iy intellekt yuragi",
+                                                               "color":  "#76B900"
+                                                           }
+                                                       ]
+                                       }
+                                   ]
+                  },
+                  {
+                      "name":  "outro",
+                      "t0":  226.64,
+                      "t1":  231.66,
+                      "bg":  "clip",
+                      "zoom":  "none",
+                      "clip":  {
+                                   "file":  "\u003cCANVA_VIDEO_MP4\u003e",
+                                   "from":  158.09,
+                                   "to":  163.11,
+                                   "audio":  1
+                               },
+                      "plain":  1,
+                      "elements":  [
 
-    { "name": "p2", "t0": 34.1, "t1": 55.9, "bg": "08.jpg", "zoom": "slow", "flash": 1, "elements": [
-      { "type": "timeline", "title": "QANDAY BOSHLANGAN?", "sub": "Niderlandiya", "at": 0.2, "nodes": [
-        { "head": "1984", "l1": "Philips + ASM International", "l2": "Eyndxoven - qo'shma korxona", "l3": "kichik, noma'lum loyiha", "color": "#FFD400", "at": 1.8 },
-        { "head": "1988", "l1": "Mustaqil kompaniya", "l2": "Birjaga chiqadi", "l3": "yangi bosqich", "color": "#3BE38A", "at": 8.5 },
-        { "head": "BUGUN", "l1": "Shtab-kvartira: Veldxoven", "l2": "chip sanoatining yuragi", "l3": "dunyo unga tayanadi", "color": "#29B6FF", "at": 15 } ] } ] },
-
-    { "name": "p3a", "t0": 55.9, "t1": 63.9, "bg": "01.webp", "zoom": "out", "flash": 1, "elements": [
-      { "type": "group", "at": 0.4, "items": [
-        { "type": "band", "y": 690, "h": 330 },
-        { "type": "text", "text": "LITOGRAFIYA", "size": 110, "black": true, "color": "#29B6FF", "y": 710, "h": 140 },
-        { "type": "text", "text": "Yorug'lik bilan kremniyga mikroskopik sxemalarni 'chop etish'", "size": 52, "y": 860, "h": 90 } ] } ] },
-    { "name": "p3b", "t0": 63.9, "t1": 71.9, "bg": "04.jpg", "zoom": "in", "elements": [
-      { "type": "hbars", "title": "YORUG'LIK TO'LQIN UZUNLIGI", "at": 0.3, "caption": "~14 barobar qisqa nur = ancha mayda va kuchli chiplar", "items": [
-        { "label": "Oddiy (DUV)", "value": 193, "display": "193 nm", "color": "#FF8A00" },
-        { "label": "EUV", "value": 13.5, "display": "13,5 nm", "color": "#8FE3FF" } ] } ] },
-    { "name": "p3c", "t0": 71.9, "t1": 79.9, "bg": "10.webp", "zoom": "out", "elements": [
-      { "type": "stat", "x": 160, "value": "100 000", "size": 130, "caption": "ta qism - bitta mashinada", "at": 0.3 },
-      { "type": "stat", "x": 1040, "value": "20+", "size": 160, "caption": "yillik tadqiqot va ishlanma", "accent": "#FFD400", "captionColor": "#FFD400", "at": 2.5 } ] },
-
-    { "name": "f1", "t0": 79.9, "t1": 87.9, "bg": "04.jpg", "zoom": "punch", "flash": 1, "elements": [
-      { "type": "group", "at": 0.2, "items": [
-        { "type": "glow", "text": "MASHINA ICHIDA", "size": 140, "y": 270, "h": 230 },
-        { "type": "text", "text": "NIMA BO'LYAPTI?", "size": 120, "black": true, "color": "#FFD400", "y": 540, "h": 170 } ] } ] },
-    { "name": "f2", "t0": 87.9, "t1": 95.9, "bg": "08.jpg", "zoom": "in", "elements": [
-      { "type": "counter", "label": "mayda qalay tomchisi - HAR SONIYADA", "value": 50000, "y": 300, "at": 0.3 },
-      { "type": "group", "at": 3.5, "items": [ { "type": "band", "y": 860, "h": 150 }, { "type": "text", "text": "Har bir tomchiga kuchli lazer 2 marta uriladi", "size": 58, "y": 885, "h": 100 } ] } ] },
-    { "name": "f3", "t0": 95.9, "t1": 103.9, "bg": "03.jpg", "zoom": "in", "elements": [
-      { "type": "group", "at": 0.3, "items": [
-        { "type": "glow", "text": "PLAZMA", "size": 230, "glow": "#FF4FD8", "y": 170, "h": 330 },
-        { "type": "text", "text": "Quyosh yuzasidan ~40 barobar issiq!", "size": 72, "black": true, "color": "#FFD400", "y": 540, "h": 110 } ] },
-      { "type": "group", "at": 3, "items": [ { "type": "band", "y": 760, "h": 150 }, { "type": "text", "text": "Aynan shu plazmadan EUV nur tug'iladi", "size": 58, "color": "#8FE3FF", "y": 785, "h": 100 } ] } ] },
-    { "name": "f4", "t0": 103.9, "t1": 111.9, "bg": "10.webp", "zoom": "in", "elements": [
-      { "type": "group", "at": 0.4, "items": [
-        { "type": "band", "y": 620, "h": 380 },
-        { "type": "text", "text": "VAKUUM", "size": 150, "black": true, "color": "#29B6FF", "y": 640, "h": 190 },
-        { "type": "text", "text": "EUV nur havoda yutiladi - shuning uchun hammasi vakuumda ishlaydi", "size": 50, "y": 850, "h": 90 } ] } ] },
-    { "name": "f5", "t0": 111.9, "t1": 119.9, "bg": "06.jpg", "zoom": "in", "elements": [
-      { "type": "group", "at": 0.4, "items": [
-        { "type": "glow", "text": "ENG SILLIQ KO'ZGULAR", "size": 116, "y": 230, "h": 200 },
-        { "type": "panel", "x": 210, "y": 500, "w": 1500, "h": 300, "accent": "#FFD400", "alpha": 185 },
-        { "type": "text", "text": "Ko'zgu Germaniya kattaligida bo'lsa ham,", "size": 58, "y": 530, "h": 100 },
-        { "type": "text", "text": "eng katta notekislik 1 mm dan kichik bo'lardi", "size": 58, "black": true, "color": "#FFD400", "y": 640, "h": 100 } ] } ] },
-
-    { "name": "p4a", "t0": 119.9, "t1": 130, "bg": "08.jpg", "zoom": "in", "flash": 1, "elements": [
-      { "type": "donut", "title": "LITOGRAFIYA BOZORI", "percent": 90, "at": 0.4, "lines": [
-        { "text": "ASML ulushi", "size": 64, "color": "#29B6FF", "black": true },
-        { "text": "Eng ilg'or EUV mashinalari:", "size": 46 },
-        { "text": "YAGONA ishlab chiqaruvchi", "size": 46, "color": "#FFD400", "black": true },
-        { "text": "amalda - texnologik monopoliya", "size": 40, "color": "#B8C4D6" } ] } ] },
-    { "name": "p4b", "t0": 130, "t1": 140.2, "bg": "03.jpg", "zoom": "out", "elements": [
-      { "type": "hub", "center": "ASML", "at": 0.2, "targets": [
-        { "name": "TSMC", "color": "#E0312B" }, { "name": "Samsung", "color": "#1E6BFF" }, { "name": "Intel", "color": "#00A3E0" } ],
-        "footer": { "text": "Eng ilg'or protsessorlar va AI chiplari - ASML mashinalarida", "at": 4.5 } } ] },
-
-    { "name": "p5a", "t0": 140.2, "t1": 152, "bg": "08.jpg", "zoom": "in", "flash": 1, "elements": [
-      { "type": "vbars", "title": "2026-YIL 3-CHORAK: REKORD", "at": 0.4, "badge": { "text": "+55%", "sub": "o'tgan yilga nisbatan" }, "items": [
-        { "label": "Sof savdo", "value": 11.7, "display": "EUR 11,7 mlrd", "color": "#29B6FF" },
-        { "label": "Sof foyda", "value": 5.0, "display": "EUR 5,0 mlrd", "color": "#3BE38A" } ] } ] },
-    { "name": "p5b", "t0": 152, "t1": 163.1, "bg": "06.jpg", "zoom": "in", "elements": [
-      { "type": "group", "at": 0.4, "items": [
-        { "type": "band", "y": 190, "h": 640, "alpha": 150 },
-        { "type": "text", "text": "Buyurtmalar navbati", "size": 72, "black": true, "color": "#8FE3FF", "y": 220, "h": 110 },
-        { "type": "glow", "text": "2029 - 2030", "size": 190, "glow": "#FFD400", "y": 340, "h": 270 },
-        { "type": "text", "text": "Sababi: sun'iy intellekt chiplariga ulkan talab", "size": 54, "color": "#FFD400", "y": 680, "h": 100 } ] } ] },
-
-    { "name": "p6", "t0": 163.1, "t1": 182.5, "bg": "07.webp", "zoom": "slow", "flash": 1, "elements": [
-      { "type": "flow", "title": "SIYOSAT VA CHIPLAR", "at": 0.2, "boxes": [
-        { "title": "AQSh", "sub": "bosim o'tkazadi", "color": "#4F8BFF", "at": 1 },
-        { "title": "Niderlandiya", "sub": "eksportni cheklaydi", "color": "#FF8A00", "at": 4.5 },
-        { "title": "Xitoy", "sub": "ilg'or mashina yo'q", "color": "#FF3B3B", "at": 8 } ],
-        "stamp": { "text": "CHEKLOV", "at": 11 },
-        "footer": { "text": "Lekin AI talabi umumiy o'sishni hamon qoplamoqda", "at": 14 } } ] },
-
-    { "name": "p7a", "t0": 182.5, "t1": 190.5, "bg": "10.webp", "zoom": "in", "flash": 1, "elements": [
-      { "type": "group", "at": 0.4, "items": [
-        { "type": "band", "y": 600, "h": 420 },
-        { "type": "text", "text": "KEYINGI AVLOD", "size": 56, "color": "#8FE3FF", "y": 620, "h": 80 },
-        { "type": "glow", "text": "High-NA EUV", "size": 140, "y": 690, "h": 200 },
-        { "type": "text", "text": "narxi ~$350 mln gacha", "size": 64, "black": true, "color": "#FFD400", "y": 890, "h": 100 } ] } ] },
-    { "name": "p7b", "t0": 190.5, "t1": 198.4, "bg": "03.jpg", "zoom": "in", "elements": [
-      { "type": "growth", "title": "2030-YILGA MAQSAD", "value": "$71 mlrd", "caption": "yillik daromad", "at": 0.3 } ] },
-    { "name": "p8", "t0": 198.4, "t1": 203.44, "bg": "04.jpg", "zoom": "out", "flash": 1, "elements": [
-      { "type": "group", "at": 0.3, "items": [
-        { "type": "glow", "text": "ASML", "size": 260, "y": 200, "h": 380 },
-        { "type": "text", "text": "ko'rinmas, ammo zamonaviy texnologiyaning", "size": 62, "y": 610, "h": 100 },
-        { "type": "text", "text": "MARKAZIDAGI KOMPANIYA", "size": 84, "black": true, "color": "#FFD400", "y": 710, "h": 130 } ] } ] },
-
-    { "name": "c1", "t0": 203.44, "t1": 213.4, "bg": "06.jpg", "zoom": "in", "flash": 1, "elements": [
-      { "type": "cta", "title": "VIDEO YOQDIMI?", "at": 0.3 } ] },
-    { "name": "c2", "t0": 213.4, "t1": 229.4, "bg": "03.jpg", "zoom": "in", "flash": 1, "elements": [
-      { "type": "poll", "title": "KEYINGI VIDEO QAYSI KOMPANIYA HAQIDA?", "at": 0.2,
-        "note": "Eng ko'p ovoz olgan kompaniya - keyingi videoning qahramoni!", "options": [
-        { "name": "NOKIA", "sub": "telefonlar qiroli edi", "color": "#1A5CE6" },
-        { "name": "BINANCE", "sub": "eng katta kripto birja", "color": "#F0B90B", "textColor": "#111111" },
-        { "name": "NVIDIA", "sub": "sun'iy intellekt yuragi", "color": "#76B900" } ] } ] },
-    { "name": "c3", "t0": 229.4, "t1": 235.4, "bg": "04.jpg", "zoom": "out", "fadeout": 1, "elements": [
-      { "type": "group", "at": 0.4, "items": [
-        { "type": "band", "y": 680, "h": 330 },
-        { "type": "glow", "text": "RAHMAT!", "size": 160, "glow": "#FFD400", "y": 690, "h": 220 },
-        { "type": "text", "text": "\"Brendlar tarixi\" kanalida ko'rishguncha!", "size": 56, "color": "#8FE3FF", "y": 910, "h": 90 } ] } ] }
-  ]
+                                   ]
+                  }
+              ]
 }
