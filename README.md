@@ -34,6 +34,8 @@ Claude Code'da shunday yozing:
 | `scripts/engine.ps1` | Grafiklarni chizib, videoni yig'adigan dvigatel |
 | `references/spec.md` | `video.json` formati |
 | `examples/asml.json` | Tayyor namuna (ASML videosi) |
+| `scripts/tts.ps1` | Sardor o'zbekcha ovozi bilan matnni ovozga aylantiradi |
+| `scripts/voice_stats.py` | Ovoz toni va tezligini o'lchaydi |
 | `scripts/publish.ps1` | O'zgarishlarni GitHub'ga yuklaydi |
 | `history.md` | Tayyorlangan videolar ro'yxati |
 
