@@ -9,12 +9,22 @@ The user publishes one video a week on the YouTube channel **"Brendlar tarixi"**
 
 Talk to the user in **Uzbek**, in plain words — they are not a programmer. Keep technical words (JSON, ffmpeg) out of your messages unless they ask.
 
-The work has two phases, because the user voices the narration in an outside TTS tool between them:
+The work has two phases:
 
-1. **Ssenariy** — research the company, write the narration and the image list, hand them over.
-2. **Montaj** — once the audio and images arrive, build `video.json` and render with `scripts/engine.ps1`.
+1. **Ssenariy** — research the company, write the narration and the image list.
+2. **Montaj** — voice it, build `video.json` and render with `scripts/engine.ps1`.
 
-If the user already sent audio and images with the request, do both phases in one go.
+**Voice:** by default voice the whole narration yourself with `scripts/tts.ps1` (Microsoft's free Uzbek neural voice **Sardor**, tuned to `-3%` rate and `-7Hz` pitch — measured to match the user's own narration: 117 Hz vs 115 Hz median pitch, same pace). The user asked for this so they don't have to produce audio every week. Voice each part to its own WAV (`1_hook`, one file per body paragraph, `fakt_*`, `3_yakun`) — per-paragraph files make every shot's timing exact without pause detection. If the user sends their own narration instead, use theirs and voice only the missing parts with Sardor. Then go straight on to montaj; no need to stop between phases unless the user wants to review the script first.
+
+**The user often cannot upload pictures or videos.** Don't block on them: a video must be buildable from the narration audio alone. Shots without a photo use dark `color:` backgrounds with charts and cards (they look intentional, like the ASML chart shots). Whatever the user does send — photos, a Canva cut, their own intro/outro — is a bonus that replaces some of those shots.
+
+## Gemini as a partner
+
+A Gemini tool (`mcp__gemini__ask_gemini`) may be connected. It returns **text only** (its TTS and image models give back nothing through this tool — tested), so use it for:
+- a second opinion on facts: send the list of numbers and claims, ask which are wrong or outdated; keep only what both of you can back with a source;
+- polishing the Uzbek narration: ask it to make the text sound natural when read aloud in Uzbek Latin, without changing facts or length by more than ~5%;
+- 3 alternative hooks and titles; pick the strongest.
+The user's key is on the **free tier: Pro models have a quota of 0** (429 RESOURCE_EXHAUSTED), so use `gemini-flash-latest`; it handled Uzbek editing well. If Flash also hits its quota, carry on without Gemini. Gemini's answer is input for you to check, not something to paste blindly. If the tool is missing, do the same work yourself.
 
 ## Working folder
 
@@ -37,7 +47,7 @@ Numbers drive the charts and the channel's credibility, so a number you could no
 
 Poll candidates: three well-known brands not in `history.md`, from different worlds (e.g. a phone maker, a fintech/crypto company, a chip or AI company), each with a 3–4 word teaser. Use the user's choices if they gave some.
 
-Ask the user to voice each part as a separate file (`1_hook.wav`, `2_asosiy.wav`, `3_yakun.wav`) with the same voice every week — separate files make the timing exact. One file for everything also works.
+Before voicing, send the three texts to Gemini Flash for an Uzbek read-aloud polish (numbers as words, facts unchanged, ±5% length) and review its version.
 
 **3. Image list.** For each paragraph, 1–2 image ideas (factory, product, founders, HQ building, logo wall, map). Tell the user the file names to use (`01_...jpg` in paragraph order) and the copyright rule: no images with stock watermarks (shutterstock, alamy, depositphotos…) and no thumbnails from other YouTube channels — those can get the channel a copyright strike. Press-kit photos from the company's newsroom, Wikimedia Commons, or their own AI-generated images are safe. Charts and number cards you draw yourself, so they need no images.
 
@@ -49,6 +59,9 @@ Hand over: path to `ssenariy.md`, the word count, expected length, and what to s
 
 **4. Inspect inputs.** Durations: `ffprobe -v error -show_entries format=duration -of csv=p=0 <file>`. Look at every image (build a contact sheet with ffmpeg `xstack`/`tile` and view it): drop watermarked, unrelated or other-channel images and tell the user which ones and why. Extract zips with `[IO.Compression.ZipFile]` into a short path (Expand-Archive fails on long names).
 
+**Videos from the user** (e.g. a Canva edit): find cuts with `ffmpeg -i v.mp4 -vf "scale=320:-1,select='gt(scene,0.25)',showinfo" -f null -` and view one frame per segment at ≥640 px wide — faint watermarks only show at that size. Usable segments become `clip` shots (see `references/spec.md`); their own intro and outro cards go first and last with `plain: 1` and `audio: 1`. If the video carries the same narration, find its offset by matching its pause pattern against the WAV's (the ASML Canva cut was the WAV shifted by exactly +10.0 s).
+**Watermarks:** footage with a "Canva" (unlicensed Pro element), alamy, shutterstock or similar mark is left out — never crop, blur or cover the mark, because that removes a licence notice and puts the channel at risk. Tell the user which parts were skipped and that a licensed re-export (e.g. Canva Pro) would make them usable.
+
 **5. Timing.** Find paragraph boundaries in the narration with
 `ffmpeg -i main.wav -af silencedetect=noise=-35dB:d=0.45 -f null -`
 The longest pauses are usually paragraph breaks; check them against cumulative word counts (~0.52 s per word). Where no pause shows, estimate from word count. Write the boundary table down before building shots.
@@ -57,6 +70,9 @@ The longest pauses are usually paragraph breaks; check them against cumulative w
 
 - Timeline: hook (the most striking photo with stacked `label` lines, then 1–2 punchy text shots, then the big glowing company name) → narration body → ending (`cta` on a neon background, `poll`, thanks with fade-out). No avatar (`bg: "AV"`) — the user rejected it.
 - Each paragraph gets 1–3 shots of 5–10 s; change the picture at least every ~8 s, because a static frame is where viewers drop off.
+- **No repeats.** The user noticed the first ASML cut used the same 3–4 photos over and over. Give every shot its own background: each photo at most twice (and never in neighbouring shots), each clip once, and fill the rest with `color:` backgrounds under charts. Count the uses before rendering.
+- Prefer moving footage (`clip`) over stills where you have it; a clip shorter than its shot is slowed down automatically — keep that under ~2.5× or it looks frozen.
+- Avoid long voice-less stretches at the start and end: if the hook/CTA has no narration, keep it short (hook ≈ 12 s, CTA + poll ≈ 20 s) and let the user's own intro/outro (with their sound) frame the video.
 - Every number in the narration gets a visual: `counter` for one big number, `vbars`/`hbars` to compare, `donut` for a share, `growth` for a target, `timeline` for dates, `flow` for cause → effect, `hub` for "who depends on it". Show only numbers that are in the narration and `sources.md`.
 - `flash: 1` + `zoom: "punch"` on section starts (adds a whoosh too); `in`/`out` alternate elsewhere.
 - Elements appear 0.3–1 s after the shot starts and roughly when the narrator says them.
@@ -87,7 +103,7 @@ It needs a GitHub CLI login (`gh auth status`); if it is missing, the user logs 
 
 ## Setup (first run on a new computer)
 
-Needs Windows PowerShell 5.1 (built in) and ffmpeg. No Python needed. If ffmpeg is missing, ask the user, then download the "essentials" zip from the official gyan.dev build mirror on GitHub (`https://github.com/GyanD/codexffmpeg/releases`), extract to `%LOCALAPPDATA%\Programs\ffmpeg` — the engine finds it there.
+Needs Windows PowerShell 5.1 (built in), ffmpeg, and for the voice an embedded Python with edge-tts. The full Python installer fails on this PC (long-path error 0x80070003), so use the embeddable zip: download `python-3.12.8-embed-amd64.zip` (python.org) and `get-pip.py` (bootstrap.pypa.io) with `curl.exe -C - --retry 10`, extract to `%LOCALAPPDATA%\Programs\python-embed`, check `python.exe` is signed by the Python Software Foundation, uncomment `import site` in `python312._pth`, run `get-pip.py`, then `python -m pip install edge-tts numpy` (numpy only for `scripts/voice_stats.py`, which measures a voice's pitch and pace if the voice ever needs re-tuning). If ffmpeg is missing, ask the user, then download the "essentials" zip from the official gyan.dev build mirror on GitHub (`https://github.com/GyanD/codexffmpeg/releases`), extract to `%LOCALAPPDATA%\Programs\ffmpeg` — the engine finds it there.
 
 ## Known pitfalls
 
