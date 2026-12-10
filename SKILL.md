@@ -117,4 +117,5 @@ Needs Windows PowerShell 5.1 (built in), ffmpeg, and for the voice an embedded P
 - Write numbers into filter strings with invariant culture (`ToString($IC)`): this PC's locale uses a comma decimal separator.
 - `Remove-Item` on temp folders may be blocked by the sandbox; overwrite files instead of deleting.
 - The PC has 8 GB RAM. Feeding still images with `-loop 1` made ffmpeg queue frames until it ran out of memory; the engine now loops them inside the filter graph (`loop=-1:size=1`), which keeps a shot under ~0.5 GB. Keep it that way if you edit the engine.
+- The user tidies Downloads/Telegram between sessions (files moved to Music, videos to the Recycle Bin). Copy every input (audio, video, images) into the working folder as soon as it arrives, and point `video.json` at those copies.
 - Internet here can be ~1 Mbit/s: big downloads time out. Use `curl.exe -C - --retry 10` (resumable) and check the installer's signature before running it.
